@@ -351,14 +351,14 @@ sf project deploy start --source-dir permissionsets/ --target-org <alias>
 **Step 2 — Grant object access (Connect API):**
 *(Required here because the `default` DataSpace has no governance policies covering `Account__dlm` and `Contact__dlm`. Skip Step 2 when `BY_POLICY` policies already govern the target objects — Layer 1 alone is sufficient.)*
 
-Resolve the org's API version first (see [Resolve the API version first](#resolve-the-api-version-first) above), then substitute it into the `--path` value:
+Resolve the org's API version first (see [Resolve the API version first](#resolve-the-api-version-first) above), then substitute it into the endpoint URL:
 
 ```bash
 API_VERSION=$(sf org display --target-org <alias> --json | jq -r '.result.apiVersion')
 
-sf org api rest --target-org <alias> \
+sf api request rest "/services/data/v${API_VERSION}/ssot/data-governance/object-access-grants/actions/bulk-create" \
+  --target-org <alias> \
   --method POST \
-  --path "/services/data/v${API_VERSION}/ssot/data-governance/object-access-grants/actions/bulk-create" \
   --body '{
     "permissionSetName": "Data_Cloud_Analyst",
     "dataSpaceName": "default",
@@ -369,8 +369,8 @@ sf org api rest --target-org <alias> \
 **Step 3 — Verify:**
 
 ```bash
-sf org api rest --target-org <alias> \
-  --path "/services/data/v${API_VERSION}/ssot/data-governance/object-access-grants?permissionSetName=Data_Cloud_Analyst&dataSpaceName=default"
+sf api request rest "/services/data/v${API_VERSION}/ssot/data-governance/object-access-grants?permissionSetName=Data_Cloud_Analyst&dataSpaceName=default" \
+  --target-org <alias>
 ```
 
 ---
