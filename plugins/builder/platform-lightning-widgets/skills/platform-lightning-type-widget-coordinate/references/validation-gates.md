@@ -67,7 +67,7 @@ Run each command below **verbatim**. Observe each command's output in the tool r
 | Name | Gate | Warning meaning |
 |---|---|---|
 | `field-trace` | **Both paths** — RUN the trace below and PRINT both lists explicitly. | See "`field-trace` — RUN procedure" below. **Reporting `pass` without printing the two lists side by side is a hard violation — report `not run` instead.** |
-| `deploy-check` | **`new-lightning-type-with-widget` only** — RUN `sf project deploy --check-only --source-dir <pkgDir>/classes/<ClassName>.cls,<pkgDir>/lightningTypes/<TypeName>` and report the result. | Apex / Custom Lightning Type references are unresolved when validated against the org. Common cause: the FQN in the Custom Lightning Type does not match the actual Apex class. **Reporting `pass` without running this command is a hard violation. Reporting `not run` is only valid if the source files do not exist in the local project — "not yet deployed" is not a valid reason; `--check-only` submits the source as part of the call.** |
+| `deploy-check` | **`new-lightning-type-with-widget` only** — RUN `sf project deploy start --dry-run --source-dir <pkgDir>/classes/<ClassName>.cls --source-dir <pkgDir>/lightningTypes/<TypeName>` and report the result. | Apex / Custom Lightning Type references are unresolved when validated against the org. Common cause: the FQN in the Custom Lightning Type does not match the actual Apex class. **Reporting `pass` without running this command is a hard violation. Reporting `not run` is only valid if the source files do not exist in the local project — "not yet deployed" is not a valid reason; `--dry-run` submits the source as part of the call.** |
 
 ### `field-trace` — RUN procedure
 

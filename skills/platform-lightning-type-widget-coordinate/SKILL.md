@@ -150,7 +150,7 @@ Read `references/validation-gates.md` and **run every gate**. The orchestrator r
 **Warn — advisory:**
 
 1. `field-trace` — **both paths.** RUN the trace procedure in `references/validation-gates.md` (grep `@AuraEnabled` from the outer .cls, `jq` widget schema property keys, print both lists, classify INVENTED vs OMITTED). PRINT both lists in the gate report — asserting `pass` without printing the lists is a hard violation. Silent omissions (Apex field absent from widget AND absent from the Phase 3 `Properties omitted:` plan) warn.
-2. `deploy-check` — **`new-lightning-type-with-widget` only.** RUN `sf project deploy --check-only --source-dir <pkgDir>/classes/<ClassName>.cls,<pkgDir>/lightningTypes/<TypeName>` and report the result. Reporting `pass` without running this command is a hard violation. See `validation-gates.md` for the "not yet deployed is not a valid skip reason" rule.
+2. `deploy-check` — **`new-lightning-type-with-widget` only.** RUN `sf project deploy start --dry-run --source-dir <pkgDir>/classes/<ClassName>.cls --source-dir <pkgDir>/lightningTypes/<TypeName>` and report the result. Reporting `pass` without running this command is a hard violation. See `validation-gates.md` for the "not yet deployed is not a valid skip reason" rule.
 
 Report each gate result by name in Phase 6 (`pass`, `fail (<reason>)`, `warn (<reason>)`, `not run`). Do **not** summarize as "all passed" — list each gate explicitly.
 
@@ -182,7 +182,7 @@ VALIDATIONS:
   Lightning Type schema unchanged from before this run: <pass | fail | n/a (newly created)>
   Lightning Type renderer wires this widget: <pass | fail (<reason>)>
   widget↔apex field trace (INVENTED + OMITTED lists printed): <pass | warn (<reason>) | fail (invented: <list>)>
-  sf project deploy --check-only: <pass | warn | n/a (no new Apex or Lightning Type to deploy)>
+  sf project deploy start --dry-run: <pass | warn | n/a (no new Apex or Lightning Type to deploy)>
 
 NEXT STEPS:
   - Deploy: sf project deploy start --source-dir <pkgDir>

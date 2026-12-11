@@ -50,7 +50,7 @@ VALIDATIONS THAT WILL RUN AFTER GENERATION:
     - lightning-type-unchanged: when an existing Lightning Type was used as input, its schema.json is byte-identical to the version captured before this run
     - renderer-wires-widget: the Lightning Type's renderer.json exists and references this widget via `@widget/c/<widgetName>`, with one {!$attrs.<schemaPropertyName>} mapping per widget schema property
     - field-trace (advisory): print the @AuraEnabled fields from the outer Apex class plus every inner class referenced as a singular nested object or List<InnerClass>; print the widget schema properties (expanded for nested objects and list items); print the diff. Invented widget fields fail; omissions not declared above warn.
-    - deploy-check (advisory, new-type path only): `sf project deploy --check-only --source-dir <pkgDir>/classes/<ClassName>.cls,<pkgDir>/lightningTypes/<TypeName>` is run and the result reported.
+    - deploy-check (advisory, new-type path only): `sf project deploy start --dry-run --source-dir <pkgDir>/classes/<ClassName>.cls --source-dir <pkgDir>/lightningTypes/<TypeName>` is run and the result reported.
 
 ----------------------------------------------------------------
 STOP — wait for the user to Approve or Decline.
