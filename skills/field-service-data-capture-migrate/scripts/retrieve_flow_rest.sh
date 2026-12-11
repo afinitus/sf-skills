@@ -155,8 +155,7 @@ echo "$METADATA_JSON" > "$TEMP_JSON"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUTPUT_XML="${OUT_DIR}/${FLOW_NAME}.flow-meta.xml"
 
-python3 "${SCRIPT_DIR}/json_to_flow_xml.py" "$TEMP_JSON" "$OUTPUT_XML" 2>&1
-if [[ $? -ne 0 ]]; then
+if ! python3 "${SCRIPT_DIR}/json_to_flow_xml.py" "$TEMP_JSON" "$OUTPUT_XML" 2>&1; then
   echo "ERROR: JSON to XML conversion failed" >&2
   exit 1
 fi
