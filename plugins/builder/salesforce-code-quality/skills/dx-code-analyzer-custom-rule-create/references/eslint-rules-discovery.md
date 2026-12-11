@@ -90,7 +90,7 @@ sf code-analyzer rules --rule-selector eslint | grep -i "@lwc"
 
 - **All ESLint built-in rules:** https://eslint.org/docs/latest/rules/
 - **LWC ESLint plugin:** https://github.com/salesforce/eslint-plugin-lwc
-- **Salesforce Lightning plugin:** https://github.com/forcedotcom/eslint-plugin-lightning
+- **Salesforce Lightning plugin:** https://github.com/salesforce/eslint-plugin-lightning
 
 ---
 
