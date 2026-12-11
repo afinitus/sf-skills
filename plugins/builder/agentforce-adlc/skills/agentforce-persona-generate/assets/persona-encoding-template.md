@@ -16,7 +16,7 @@ date: 2026-05-15
 
 ## Agent Script Encoding (.agent file)
 
-*Include this section when tool = Agent Script. Output must be valid Agent Script syntax per the schema in `forcedotcom/sf-skills/skills/developing-agentforce/`.*
+*Include this section when tool = Agent Script. Output must be valid Agent Script syntax per the schema in `forcedotcom/sf-skills/skills/agentforce-generate/`.*
 
 ### Greenfield: Starter `.agent` Skeleton
 
@@ -58,7 +58,7 @@ subagent main:
             adds real subagents.]
 ```
 
-**Formatting rules** (per developing-agentforce):
+**Formatting rules** (per agentforce-generate):
 - 4-space indentation, never tabs
 - Strings double-quoted
 - Booleans `True` / `False` capitalized
